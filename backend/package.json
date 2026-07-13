@@ -1,0 +1,17 @@
+{
+  "name": "metacookbook-ocr-proxy",
+  "version": "0.1.0",
+  "description": "MetaCookbook OCR proxy backend skeleton — minimal AGC cloud function compatible HTTP server",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "node --loader ts-node/esm src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "adm-zip": "^0.5.17",
+    "typescript": "^5.3.0"
+  }
+}

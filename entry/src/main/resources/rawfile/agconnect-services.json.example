@@ -1,0 +1,22 @@
+{
+  "agcgw": {
+    "url": "",
+    "backurl": ""
+  },
+  "client": {
+    "cp_id": "",
+    "product_id": "",
+    "client_id": "",
+    "client_secret": "",
+    "project_id": "",
+    "app_id": "",
+    "api_key": "",
+    "package_name": "com.huawei.metacookbook"
+  },
+  "app_info": {
+    "app_id": "",
+    "package_name": "com.huawei.metacookbook"
+  },
+  "region": "CN",
+  "configuration_version": "3.0"
+}

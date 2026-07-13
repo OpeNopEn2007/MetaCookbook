@@ -1,0 +1,9 @@
+/node_modules/
+/oh_modules/
+/.preview/
+/build/
+/.cxx/
+/.test/
+
+# AGC 控制台下载的真实配置包含项目标识和客户端凭证，只保留本地文件。
+src/main/resources/rawfile/agconnect-services.json

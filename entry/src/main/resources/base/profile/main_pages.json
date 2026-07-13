@@ -1,0 +1,10 @@
+{
+  "src": [
+    "pages/Index",
+    "pages/RecipeDetailPage",
+    "pages/RecipeEditPage",
+    "pages/OcrSettingsPage",
+    "pages/ThemeSettingsPage",
+    "pages/OcrReviewPage"
+  ]
+}

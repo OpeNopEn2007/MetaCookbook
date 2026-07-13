@@ -1,0 +1,22 @@
+/node_modules/
+/oh_modules/
+/local.properties
+/.idea/
+/.hvigor/
+/.cache/
+**/build/
+**/.preview/
+**/.test/
+**/.cxx/
+
+# 本地凭证与部署配置不得提交。
+.env
+.env.*
+entry/src/main/resources/rawfile/agconnect-services.json
+
+# 后端依赖与生成物。
+backend/node_modules/
+backend/dist/
+backend/*.zip
+backend/zip_extracted/
+*.log
