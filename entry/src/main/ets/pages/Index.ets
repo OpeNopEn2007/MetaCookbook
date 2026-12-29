@@ -306,7 +306,7 @@ struct Index {
     // 优先尝试 ImageCompressor 压缩（fd 路径，兼容相册 Picker 返回的 file://media/... URI）
     let compressFd: fileIo.File | null = null;
     try {
-      compressFd = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      compressFd = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
       const compressedBuf: ArrayBuffer = await ImageCompressor.compressFromFd(compressFd.fd);
       const sizeKB: number = Math.round(compressedBuf.byteLength / 1024);
       if (sizeKB > 200) {
@@ -317,14 +317,14 @@ struct Index {
       // 压缩失败 → 回退原始文件读取
     } finally {
       if (compressFd !== null) {
-        fileIo.closeSync(compressFd);
+        await fileIo.close(compressFd);
       }
     }
 
     // ---- 回退路径：直接读文件字节 + base64 编码 ----
     let file: fileIo.File | null = null;
     try {
-      const stat = fileIo.statSync(uri);
+      const stat: fileIo.Stat = await fileIo.stat(uri);
       if (stat.size > this.MAX_IMAGE_SIZE) {
         AlertDialog.show({
           message: '图片过大，请选择较小图片或截图后重试',
@@ -333,9 +333,9 @@ struct Index {
         return null;
       }
 
-      file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      file = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
       const buf: ArrayBuffer = new ArrayBuffer(stat.size);
-      const readLen: number = fileIo.readSync(file.fd, buf);
+      const readLen: number = await fileIo.read(file.fd, buf);
 
       if (readLen <= 0) {
         AlertDialog.show({
@@ -366,7 +366,7 @@ struct Index {
       return null;
     } finally {
       if (file !== null) {
-        fileIo.closeSync(file);
+        await fileIo.close(file);
       }
     }
   }
